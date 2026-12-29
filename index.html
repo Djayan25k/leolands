@@ -71,50 +71,25 @@
       justify-content: space-between;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      width: 44px; height: 44px; border-radius: 10px; background: #ffffff;
+      border: 1px solid var(--border); overflow: hidden; display: grid;
+      place-items: center; flex-shrink: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     }
-
     .brand-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
     .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
     .brand-name { font-size: 1.28rem; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); }
     .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1 1 280px;
-      justify-content: flex-end;
-    }
-
+    .header-right { display: flex; align-items: center; gap: 10px; flex: 1 1 280px; justify-content: flex-end; }
     .search-wrap { position: relative; flex: 1 1 240px; max-width: 440px; }
-    .search-wrap svg {
-      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
-      color: var(--muted); pointer-events: none;
-    }
+    .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
     .search-input {
-      width: 100%; padding: 10px 36px 10px 39px;
-      border: 1px solid var(--border); border-radius: 999px;
-      background: var(--bg); font-size: 0.94rem; outline: none;
+      width: 100%; padding: 10px 36px 10px 39px; border: 1px solid var(--border);
+      border-radius: 999px; background: var(--bg); font-size: 0.94rem; outline: none;
     }
     .search-input:focus { background: var(--surface); border-color: var(--ink); }
 
@@ -127,46 +102,23 @@
     .clear-search.visible { display: flex; }
 
     .header-call-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px;
+      border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none;
+      font-size: 0.85rem; font-weight: 700; white-space: nowrap;
     }
 
     /* Hero Strip */
-    .hero-strip {
-      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
-      color: #fff;
-      padding: 13px 18px;
-    }
+    .hero-strip { background: linear-gradient(135deg, #111827 0%, #1f2937 100%); color: #fff; padding: 13px 18px; }
     .hero-inner {
-      max-width: 1340px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.9rem;
+      max-width: 1340px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px; font-size: 0.9rem;
     }
     .hero-tagline { color: #e5e7eb; }
     .hero-tagline strong { color: #fbbf24; }
     .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
     .hero-pill {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      color: #f3f4f6;
-      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; color: #f3f4f6; text-decoration: none;
     }
 
     /* Admin Bar */
@@ -179,9 +131,9 @@
     .admin-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .btn {
-      padding: 8px 14px; border-radius: 8px; border: none;
-      font-size: 0.88rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; border: none; font-size: 0.88rem;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--ink); color: #fff; }
@@ -191,20 +143,17 @@
     .btn-accent:hover { background: #b45309; }
     .btn-ghost { background: rgba(255, 255, 255, 0.18); color: #fff; }
     .btn-light { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 6px; }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 7px; }
 
-    /* Main Container */
     .container { max-width: 1340px; width: 100%; margin: 0 auto; padding: 16px 18px; flex: 1; }
 
     .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
-      scrollbar-width: none;
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      flex: 0 0 auto; padding: 8px 16px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface);
-      font-size: 0.88rem; font-weight: 600; color: var(--text); cursor: pointer;
+      flex: 0 0 auto; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 0.88rem; font-weight: 600; color: var(--text); cursor: pointer;
     }
     .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
@@ -236,7 +185,6 @@
     .view-btn {
       border: none; background: transparent; padding: 5px 10px; border-radius: 6px;
       font-size: 0.8rem; font-weight: 600; color: var(--muted); cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px;
     }
     .view-btn.active { background: var(--ink); color: #fff; }
 
@@ -265,10 +213,7 @@
       color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 6px;
     }
     .media-badges { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 5px; }
-    .media-badge {
-      background: rgba(17, 24, 39, 0.8); color: #fff; font-size: 0.72rem;
-      font-weight: 600; padding: 3px 7px; border-radius: 6px;
-    }
+    .media-badge { background: rgba(17, 24, 39, 0.8); color: #fff; font-size: 0.72rem; font-weight: 600; padding: 3px 7px; border-radius: 6px; }
     .media-badge.video { background: rgba(220, 38, 38, 0.92); }
     .media-badge.map { background: rgba(29, 78, 216, 0.9); }
 
@@ -310,34 +255,31 @@
       text-align: center; padding: 20px 16px; font-size: 0.85rem; color: var(--muted);
       border-top: 1px solid var(--border); background: var(--surface); margin-top: 24px;
     }
-    .admin-link {
-      background: none; border: none; color: var(--muted); text-decoration: underline;
-      cursor: pointer; font-size: 0.85rem;
-    }
+    .admin-link { background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 0.85rem; }
 
-    /* LARGER Preview Window Modal */
+    /* Larger Preview Window Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 100; background: rgba(17, 24, 39, 0.74);
-      display: none; align-items: center; justify-content: center; padding: 14px;
+      position: fixed; inset: 0; z-index: 100; background: rgba(17, 24, 39, 0.76);
+      display: none; align-items: center; justify-content: center; padding: 12px;
       backdrop-filter: blur(3px);
     }
     .modal-backdrop.open { display: flex; }
 
     .modal {
       background: var(--surface);
-      width: 96vw;
-      max-width: 1280px;
-      height: 92vh;
+      width: 97vw;
+      max-width: 1360px;
+      height: 94vh;
       border-radius: 16px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.48fr 1fr;
+      grid-template-columns: 1.55fr 1fr;
       position: relative;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     .modal-box {
-      background: var(--surface); width: 100%; max-width: 600px; max-height: 92vh;
+      background: var(--surface); width: 100%; max-width: 620px; max-height: 93vh;
       overflow-y: auto; border-radius: 16px; padding: 22px; position: relative;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
     }
@@ -351,40 +293,18 @@
 
     /* Gallery + Hover Auto-Zoom */
     .modal-gallery {
-      background: #0b1120;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
-      min-height: 0;
+      background: #0b1120; display: flex; flex-direction: column;
+      justify-content: space-between; height: 100%; min-height: 0;
     }
-
     .gallery-stage {
-      position: relative;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
-      overflow: hidden;
+      position: relative; flex: 1; display: flex; align-items: center;
+      justify-content: center; min-height: 0; overflow: hidden;
     }
-
     .gallery-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      cursor: zoom-in;
-      transition: transform 0.14s ease-out;
-      will-change: transform;
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      cursor: zoom-in; transition: transform 0.14s ease-out; will-change: transform;
     }
-
-    .gallery-stage video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
+    .gallery-stage video { width: 100%; height: 100%; object-fit: contain; display: block; }
 
     .gallery-nav {
       position: absolute; top: 50%; transform: translateY(-50%); z-index: 8;
@@ -404,7 +324,6 @@
       background: rgba(0, 0, 0, 0.68); color: #fff; font-size: 0.76rem; padding: 4px 10px; border-radius: 999px;
       pointer-events: none;
     }
-
     .gallery-thumbs {
       display: flex; gap: 8px; padding: 10px 12px; background: #070b14; overflow-x: auto; flex-shrink: 0;
     }
@@ -432,35 +351,18 @@
     .modal-price { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
 
     /* Mini Map Card */
-    .minimap-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f9fafb;
-      flex-shrink: 0;
-    }
+    .minimap-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #f9fafb; flex-shrink: 0; }
     .minimap-header {
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.85rem;
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; border-bottom: 1px solid var(--border); background: #fff; font-size: 0.85rem;
     }
     .minimap-loc { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink); }
     .minimap-pin-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .minimap-frame-wrap { position: relative; width: 100%; height: 210px; background: #e5e7eb; }
     .minimap-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
     .minimap-footer {
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 0.78rem; color: var(--muted);
     }
     .map-open-btn {
       font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--ink);
@@ -471,8 +373,7 @@
 
     .modal-actions {
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-      padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto;
-      background: var(--surface);
+      padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto; background: var(--surface);
     }
     .btn-action {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -498,37 +399,37 @@
       color: #fff; font-size: 26px; cursor: pointer; display: grid; place-items: center;
     }
 
+    /* Webcam Modal */
+    .camera-video { width: 100%; border-radius: 10px; background: #000; max-height: 60vh; object-fit: cover; }
+    .camera-actions { display: flex; gap: 10px; margin-top: 12px; justify-content: flex-end; }
+
     /* Forms */
     .form-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 14px; padding-right: 34px; }
     .form-grid { display: grid; gap: 12px; }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-    .field input, .field select, .field textarea {
+    .field input[type="text"], .field input[type="number"], .field input[type="email"],
+    .field input[type="password"], .field select, .field textarea {
       width: 100%; padding: 9px 10px; border: 1px solid var(--border);
       border-radius: 8px; font-size: 0.92rem; font-family: inherit;
     }
     .field textarea { min-height: 92px; resize: vertical; }
     .input-with-btn { display: flex; gap: 6px; }
     .input-with-btn input { flex: 1; }
+    .upload-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .cover-ai-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: #78350f;
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+      font-size: 0.82rem; color: #78350f;
     }
+    .cover-ai-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; cursor: pointer; }
 
     .photo-preview-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .photo-preview-item {
-      position: relative; width: 80px; height: 60px; border-radius: 8px;
+      position: relative; width: 84px; height: 63px; border-radius: 8px;
       overflow: hidden; border: 1px solid var(--border); background: #111827;
       color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem;
     }
@@ -545,22 +446,11 @@
     .form-error { color: var(--sold); font-size: 0.85rem; font-weight: 600; }
 
     @media (max-width: 900px) {
-      .modal {
-        width: 100%;
-        height: auto;
-        max-height: 95vh;
-        grid-template-columns: 1fr;
-        overflow-y: auto;
-      }
+      .modal { width: 100%; height: auto; max-height: 95vh; grid-template-columns: 1fr; overflow-y: auto; }
       .modal-gallery { height: auto; }
       .gallery-stage { height: 320px; max-height: 340px; }
       .modal-details { height: auto; overflow-y: visible; padding-bottom: 0; }
-      .modal-actions {
-        position: sticky;
-        bottom: 0;
-        padding: 12px 0 16px;
-        box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.06);
-      }
+      .modal-actions { position: sticky; bottom: 0; padding: 12px 0 16px; box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.06); }
     }
 
     @media (max-width: 580px) {
@@ -850,11 +740,23 @@
         </div>
 
         <div class="field">
-          <label for="photoUploadInput">Upload Photos (1st photo is Cover)</label>
-          <input type="file" id="photoUploadInput" accept="image/*" multiple />
+          <label>Photos (1st photo is Cover)</label>
+          <div class="upload-btn-row">
+            <button type="button" class="btn btn-light btn-sm" id="galleryPickerBtn">📁 Choose from Gallery / PC</button>
+            <button type="button" class="btn btn-light btn-sm" id="cameraCaptureBtn">📷 Take Photo (Camera)</button>
+          </div>
+          <input type="file" id="photoUploadInput" accept="image/*" multiple style="display:none;" />
+          <input type="file" id="mobileCameraInput" accept="image/*" capture="environment" style="display:none;" />
+
           <div class="cover-ai-box">
-            <span>Add Title, Price, Location &amp; a photo, then auto-design a branded cover poster:</span>
-            <button type="button" class="btn btn-accent btn-sm" id="generateCoverBtn">✨ Generate Cover Photo</button>
+            <div class="cover-ai-row">
+              <span><strong>Auto Cover Flyer:</strong> Builds a Leo Lands collage poster using your logo, Price, Title, Location &amp; Highlights.</span>
+              <button type="button" class="btn btn-accent btn-sm" id="generateCoverBtn">✨ Design Cover Flyer</button>
+            </div>
+            <label class="check-inline">
+              <input type="checkbox" id="keepPlainFirstChk" />
+              <span>Also keep plain Photo #1 separately in gallery</span>
+            </label>
           </div>
           <div class="photo-preview-list" id="photoPreviewList"></div>
         </div>
@@ -868,6 +770,19 @@
         <div class="form-error" id="editorError"></div>
         <button type="submit" class="btn btn-primary" id="editorSubmitBtn">Save Listing</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Live Webcam Capture Modal (PC / Laptop) -->
+  <div class="modal-backdrop" id="cameraModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="cameraCloseBtn">&times;</button>
+      <h2 class="form-title">Take Photo with Camera</h2>
+      <video id="cameraStreamVideo" class="camera-video" autoplay playsinline></video>
+      <div class="camera-actions">
+        <button type="button" class="btn btn-light" id="cameraCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="cameraSnapBtn">📸 Snap Photo</button>
+      </div>
     </div>
   </div>
 
@@ -890,19 +805,30 @@
           </svg>`
         );
 
-      // Load user's leo.jpeg logo with automatic fallback
+      // Load leo.jpeg ONCE as a local blob URL so header, favicon, AND cover canvas reuse it with zero re-downloads
       const brandLogoImg = document.getElementById("brandLogoImg");
-      brandLogoImg.src = LOGO_PRIMARY_URL;
-      brandLogoImg.onerror = function () {
-        if (this.src === LOGO_PRIMARY_URL) {
-          this.src = LOGO_ALT_URL;
-          document.getElementById("faviconLink").href = LOGO_ALT_URL;
-        } else {
-          this.onerror = null;
-          this.src = FALLBACK_LION_SVG;
-          document.getElementById("faviconLink").href = FALLBACK_LION_SVG;
+      const faviconLink = document.getElementById("faviconLink");
+      const logoReadyPromise = (async function loadBrandLogoOnce() {
+        for (const url of [LOGO_PRIMARY_URL, LOGO_ALT_URL]) {
+          try {
+            const res = await fetch(url, { mode: "cors" });
+            if (!res.ok) continue;
+            const blob = await res.blob();
+            const localUrl = URL.createObjectURL(blob);
+            await new Promise((resolve) => {
+              brandLogoImg.onload = resolve;
+              brandLogoImg.onerror = resolve;
+              brandLogoImg.src = localUrl;
+            });
+            faviconLink.href = localUrl;
+            return;
+          } catch {
+            // Try fallback path
+          }
         }
-      };
+        brandLogoImg.src = FALLBACK_LION_SVG;
+        faviconLink.href = FALLBACK_LION_SVG;
+      })();
 
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -913,6 +839,7 @@
       let editorPendingImages = [];
       let editorExistingVideos = [];
       let editorPendingVideos = [];
+      let cameraStream = null;
 
       const state = { category: "All", location: "All", status: "All", maxPrice: "", sort: "newest", search: "", view: "grid" };
       let activeItem = null;
@@ -968,10 +895,15 @@
       const whatsappBtn = document.getElementById("whatsappBtn");
       const shareListingBtn = document.getElementById("shareListingBtn");
 
-      // Lightbox
+      // Lightbox & Camera
       const photoLightbox = document.getElementById("photoLightbox");
       const lightboxImg = document.getElementById("lightboxImg");
       const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+      const cameraModal = document.getElementById("cameraModal");
+      const cameraCloseBtn = document.getElementById("cameraCloseBtn");
+      const cameraCancelBtn = document.getElementById("cameraCancelBtn");
+      const cameraSnapBtn = document.getElementById("cameraSnapBtn");
+      const cameraStreamVideo = document.getElementById("cameraStreamVideo");
 
       // Login & Editor
       const loginModal = document.getElementById("loginModal");
@@ -996,8 +928,12 @@
       const fieldMapUrl = document.getElementById("fieldMapUrl");
       const useGpsBtn = document.getElementById("useGpsBtn");
       const fieldDescription = document.getElementById("fieldDescription");
+      const galleryPickerBtn = document.getElementById("galleryPickerBtn");
+      const cameraCaptureBtn = document.getElementById("cameraCaptureBtn");
       const photoUploadInput = document.getElementById("photoUploadInput");
+      const mobileCameraInput = document.getElementById("mobileCameraInput");
       const generateCoverBtn = document.getElementById("generateCoverBtn");
+      const keepPlainFirstChk = document.getElementById("keepPlainFirstChk");
       const photoPreviewList = document.getElementById("photoPreviewList");
       const videoUploadInput = document.getElementById("videoUploadInput");
       const videoPreviewList = document.getElementById("videoPreviewList");
@@ -1258,7 +1194,6 @@
           .join("");
       }
 
-      // Mouse Hover Auto-Zoom on Computers
       if (isFinePointer) {
         galleryStage.addEventListener("mousemove", (e) => {
           if (modalMainImg.style.display === "none" || e.target.closest(".gallery-nav")) {
@@ -1307,9 +1242,19 @@
         document.body.style.overflow = "hidden";
       }
 
+      function stopWebcam() {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((t) => t.stop());
+          cameraStream = null;
+        }
+        cameraStreamVideo.srcObject = null;
+        cameraModal.classList.remove("open");
+      }
+
       function closeAllModals() {
         modalMainVideo.pause();
         resetImageHoverZoom();
+        stopWebcam();
         miniMapFrame.src = "about:blank";
         detailModal.classList.remove("open");
         loginModal.classList.remove("open");
@@ -1343,7 +1288,6 @@
       }
 
       function renderEditorMedia() {
-        // Order shown: pending newly generated cover OR existing images first, then other pending
         let coverMarked = false;
         const allImgTags = [];
 
@@ -1379,10 +1323,10 @@
             </div>`
         );
         const vidPending = editorPendingVideos.map(
-          () => `
+          (_obj, idx) => `
             <div class="photo-preview-item">
               <span>▶ New</span>
-              <button type="button" class="photo-remove-btn" data-media="vid" data-type="pending" data-idx="0">&times;</button>
+              <button type="button" class="photo-remove-btn" data-media="vid" data-type="pending" data-idx="${idx}">&times;</button>
             </div>`
         );
         videoPreviewList.innerHTML = [...vidExisting, ...vidPending].join("");
@@ -1391,7 +1335,9 @@
       function openEditor(item = null) {
         editorError.textContent = "";
         photoUploadInput.value = "";
+        mobileCameraInput.value = "";
         videoUploadInput.value = "";
+        keepPlainFirstChk.checked = false;
         editorPendingImages.forEach((p) => URL.revokeObjectURL(p.previewUrl));
         editorPendingImages = [];
         editorPendingVideos = [];
@@ -1432,15 +1378,51 @@
         document.body.style.overflow = "hidden";
       }
 
-      // Branded Cover Photo Generator (1200x900 Canvas)
-      function loadImageForCanvas(src, crossOrigin) {
+      // Fetch remote photos as safe local blob URLs so canvas never gets tainted
+      async function loadImageForCanvas(src, isRemote) {
+        let loadUrl = src;
+        let tempBlobUrl = null;
+        if (isRemote) {
+          const res = await fetch(src, { mode: "cors" });
+          if (!res.ok) throw new Error("Could not load photo for cover.");
+          const blob = await res.blob();
+          tempBlobUrl = URL.createObjectURL(blob);
+          loadUrl = tempBlobUrl;
+        }
         return new Promise((resolve, reject) => {
           const img = new Image();
-          if (crossOrigin) img.crossOrigin = "anonymous";
-          img.onload = () => resolve(img);
-          img.onerror = () => reject(new Error("Could not load image for cover generation."));
-          img.src = src;
+          img.onload = () => {
+            if (tempBlobUrl) URL.revokeObjectURL(tempBlobUrl);
+            resolve(img);
+          };
+          img.onerror = () => {
+            if (tempBlobUrl) URL.revokeObjectURL(tempBlobUrl);
+            reject(new Error("Could not decode photo for cover."));
+          };
+          img.src = loadUrl;
         });
+      }
+
+      function drawCoverFit(ctx, img, x, y, w, h) {
+        const scale = Math.max(w / img.width, h / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+        ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+        ctx.restore();
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
       }
 
       function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
@@ -1461,34 +1443,29 @@
         return lines;
       }
 
-      function drawRoundedRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-      }
-
       generateCoverBtn.addEventListener("click", async () => {
         editorError.textContent = "";
-        const sourceUrl =
-          editorPendingImages.find((p) => !p.isCover)?.previewUrl ||
-          (editorExistingImages.length ? resolveMediaUrl(editorExistingImages[0]) : null);
+        const sourceList = [
+          ...editorPendingImages.filter((p) => !p.isCover).map((p) => ({ src: p.previewUrl, remote: false, type: "pending", ref: p })),
+          ...editorExistingImages.map((u, i) => ({ src: resolveMediaUrl(u), remote: true, type: "existing", idx: i }))
+        ];
 
-        if (!sourceUrl) {
-          editorError.textContent = "Please upload or have at least 1 photo first to generate the cover.";
+        if (sourceList.length === 0) {
+          editorError.textContent = "Please add at least 1 photo first to design the cover.";
           return;
         }
 
         generateCoverBtn.disabled = true;
-        generateCoverBtn.textContent = "Creating Cover...";
+        generateCoverBtn.textContent = "Designing Cover...";
 
         try {
-          const isRemote = /^https?:/i.test(sourceUrl);
-          const baseImg = await loadImageForCanvas(sourceUrl, isRemote);
-          const logoImg = await loadImageForCanvas(FALLBACK_LION_SVG, false).catch(() => null);
+          await logoReadyPromise;
+
+          const loadedPhotos = [];
+          for (const item of sourceList.slice(0, 3)) {
+            const img = await loadImageForCanvas(item.src, item.remote);
+            loadedPhotos.push(img);
+          }
 
           const W = 1200;
           const H = 900;
@@ -1497,95 +1474,139 @@
           canvas.height = H;
           const ctx = canvas.getContext("2d");
 
-          // Draw photo using cover-fit
-          const scale = Math.max(W / baseImg.width, H / baseImg.height);
-          const dw = baseImg.width * scale;
-          const dh = baseImg.height * scale;
-          ctx.drawImage(baseImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          // Dark luxury poster frame
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(0, 0, W, H);
 
-          // Top subtle vignette
-          const topGrad = ctx.createLinearGradient(0, 0, 0, 170);
-          topGrad.addColorStop(0, "rgba(17, 24, 39, 0.7)");
-          topGrad.addColorStop(1, "rgba(17, 24, 39, 0)");
-          ctx.fillStyle = topGrad;
-          ctx.fillRect(0, 0, W, 170);
-
-          // Bottom rich gradient banner
-          const botGrad = ctx.createLinearGradient(0, H - 360, 0, H);
-          botGrad.addColorStop(0, "rgba(17, 24, 39, 0)");
-          botGrad.addColorStop(0.45, "rgba(17, 24, 39, 0.84)");
-          botGrad.addColorStop(1, "rgba(17, 24, 39, 0.96)");
-          ctx.fillStyle = botGrad;
-          ctx.fillRect(0, H - 360, W, 360);
-
-          // Top-left Category + ID pill
-          const catText = `${fieldCategory.value.toUpperCase()}${fieldId.value.trim() ? "  •  " + fieldId.value.trim() : ""}`;
-          ctx.font = "bold 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-          const catW = ctx.measureText(catText).width + 44;
-          ctx.fillStyle = "rgba(17, 24, 39, 0.88)";
-          drawRoundedRect(ctx, 36, 34, catW, 50, 25);
-          ctx.fill();
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(catText, 58, 67);
-
-          // Top-right Leo Lands brand pill
-          ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
-          drawRoundedRect(ctx, W - 270, 32, 234, 58, 14);
-          ctx.fill();
-          if (logoImg) ctx.drawImage(logoImg, W - 258, 39, 44, 44);
+          // Top Brand Bar
           ctx.fillStyle = "#111827";
-          ctx.font = "900 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-          ctx.fillText("LEO LANDS", W - 204, 70);
+          ctx.fillRect(0, 0, W, 92);
+          ctx.fillStyle = "#f59e0b";
+          ctx.fillRect(0, 90, W, 4);
 
-          // Bottom Price, Title, Location & Hotline
+          // Draw already-loaded website header logo (zero re-download!)
+          if (brandLogoImg.complete && brandLogoImg.naturalWidth > 0) {
+            ctx.fillStyle = "#ffffff";
+            drawRoundedRect(ctx, 26, 15, 62, 62, 12);
+            ctx.fill();
+            ctx.save();
+            drawRoundedRect(ctx, 28, 17, 58, 58, 10);
+            ctx.clip();
+            ctx.drawImage(brandLogoImg, 28, 17, 58, 58);
+            ctx.restore();
+          }
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 32px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          ctx.fillText("LEO LANDS", 104, 50);
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "700 16px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          ctx.fillText("PROPERTIES & MARKETPLACE", 105, 74);
+
+          // Category & ID pill top-right
+          const catBadge = `${fieldCategory.value.toUpperCase()}${fieldId.value.trim() ? "  •  " + fieldId.value.trim() : ""}`;
+          ctx.font = "bold 20px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          const catW = ctx.measureText(catBadge).width + 38;
+          ctx.fillStyle = "#f59e0b";
+          drawRoundedRect(ctx, W - 28 - catW, 25, catW, 42, 21);
+          ctx.fill();
+          ctx.fillStyle = "#111827";
+          ctx.fillText(catBadge, W - 28 - catW + 19, 53);
+
+          // Photo Area
+          const px = 26, py = 108, pw = W - 52, ph = 482;
+          if (loadedPhotos.length >= 3) {
+            const leftW = Math.round(pw * 0.65);
+            const rightW = pw - leftW - 12;
+            const halfH = Math.round((ph - 12) / 2);
+            drawCoverFit(ctx, loadedPhotos[0], px, py, leftW, ph);
+            drawCoverFit(ctx, loadedPhotos[1], px + leftW + 12, py, rightW, halfH);
+            drawCoverFit(ctx, loadedPhotos[2], px + leftW + 12, py + halfH + 12, rightW, ph - halfH - 12);
+          } else if (loadedPhotos.length === 2) {
+            const leftW = Math.round(pw * 0.6);
+            const rightW = pw - leftW - 12;
+            drawCoverFit(ctx, loadedPhotos[0], px, py, leftW, ph);
+            drawCoverFit(ctx, loadedPhotos[1], px + leftW + 12, py, rightW, ph);
+          } else {
+            drawCoverFit(ctx, loadedPhotos[0], px, py, pw, ph);
+          }
+
+          ctx.strokeStyle = "rgba(255,255,255,0.22)";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(px, py, pw, ph);
+
+          // Bottom Info Panel
           const priceStr = fieldPriceText.value.trim() || "Contact for Price";
           const titleStr = fieldTitle.value.trim() || "Property Listing";
           const locStr = fieldLocation.value.trim() || "Sri Lanka";
 
-          ctx.font = "bold 38px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-          ctx.fillStyle = "#ffffff";
-          const titleLines = wrapCanvasLines(ctx, titleStr, W - 80, 2);
-          const titleStartY = H - 150 - (titleLines.length - 1) * 46;
-
-          // Price right above Title
-          ctx.font = "900 48px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
           ctx.fillStyle = "#fbbf24";
-          ctx.fillText(priceStr, 42, titleStartY - 58);
+          ctx.font = "900 42px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          ctx.fillText(priceStr, 30, 654);
 
-          ctx.font = "bold 38px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
           ctx.fillStyle = "#ffffff";
-          titleLines.forEach((ln, i) => ctx.fillText(ln, 42, titleStartY + i * 48));
+          ctx.font = "bold 32px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          const titleLines = wrapCanvasLines(ctx, titleStr, W - 64, 2);
+          titleLines.forEach((ln, idx) => ctx.fillText(ln, 30, 702 + idx * 40));
 
-          // Gold divider line
-          ctx.fillStyle = "#f59e0b";
-          ctx.fillRect(42, H - 86, W - 84, 3);
+          const bullets = fieldDescription.value
+            .split(/\n+/)
+            .map((s) => s.trim())
+            .filter((s) => s && !/^https?:\/\//i.test(s) && !/^#/.test(s))
+            .slice(0, 2);
 
-          // Location & Call row
-          ctx.font = "700 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
-          ctx.fillStyle = "#e5e7eb";
-          ctx.fillText(`📍 ${locStr}`, 42, H - 40);
-          const callTxt = "📞 Call / WhatsApp: 077 537 6132";
-          const callW = ctx.measureText(callTxt).width;
+          if (bullets.length > 0) {
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "500 22px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+            const startY = titleLines.length > 1 ? 786 : 754;
+            bullets.forEach((b, idx) => {
+              const clipped = b.length > 74 ? b.slice(0, 71) + "..." : b;
+              ctx.fillText(clipped, 30, startY + idx * 30);
+            });
+          }
+
+          // Bottom Contact Bar
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(0, H - 62, W, 62);
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = "700 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          ctx.fillText(`📍 ${locStr}`, 30, H - 22);
+
+          const contactTxt = "📞 Call / WhatsApp: 077 537 6132";
+          const cw = ctx.measureText(contactTxt).width;
           ctx.fillStyle = "#fbbf24";
-          ctx.fillText(callTxt, W - 42 - callW, H - 40);
+          ctx.fillText(contactTxt, W - 30 - cw, H - 22);
 
           const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.9));
-          const fileName = `cover-${(fieldId.value.trim() || Date.now())}.jpg`;
+          const fileName = `cover-${fieldId.value.trim() || Date.now()}.jpg`;
           const coverFile = new File([blob], fileName, { type: "image/jpeg" });
           const previewUrl = URL.createObjectURL(coverFile);
 
-          // Replace previous generated cover if one exists
           editorPendingImages = editorPendingImages.filter((p) => {
             if (p.isCover) URL.revokeObjectURL(p.previewUrl);
             return !p.isCover;
           });
+
+          if (!keepPlainFirstChk.checked) {
+            const firstSrc = sourceList[0];
+            if (firstSrc.type === "pending") {
+              const idx = editorPendingImages.indexOf(firstSrc.ref);
+              if (idx !== -1) {
+                URL.revokeObjectURL(editorPendingImages[idx].previewUrl);
+                editorPendingImages.splice(idx, 1);
+              }
+            } else if (firstSrc.type === "existing") {
+              editorExistingImages.splice(firstSrc.idx, 1);
+            }
+          }
+
           editorPendingImages.unshift({ file: coverFile, previewUrl, isCover: true });
           renderEditorMedia();
         } catch (err) {
           editorError.textContent = err.message;
         } finally {
           generateCoverBtn.disabled = false;
-          generateCoverBtn.textContent = "✨ Generate Cover Photo";
+          generateCoverBtn.textContent = "✨ Design Cover Flyer";
         }
       });
 
@@ -1743,6 +1764,67 @@
         );
       });
 
+      galleryPickerBtn.addEventListener("click", () => photoUploadInput.click());
+
+      cameraCaptureBtn.addEventListener("click", async () => {
+        if (!isFinePointer || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          mobileCameraInput.click();
+          return;
+        }
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 960 } },
+            audio: false
+          });
+          cameraStreamVideo.srcObject = cameraStream;
+          cameraModal.classList.add("open");
+        } catch {
+          mobileCameraInput.click();
+        }
+      });
+
+      cameraCloseBtn.addEventListener("click", stopWebcam);
+      cameraCancelBtn.addEventListener("click", stopWebcam);
+
+      cameraSnapBtn.addEventListener("click", () => {
+        if (!cameraStreamVideo.videoWidth) return;
+        const c = document.createElement("canvas");
+        c.width = cameraStreamVideo.videoWidth;
+        c.height = cameraStreamVideo.videoHeight;
+        c.getContext("2d").drawImage(cameraStreamVideo, 0, 0);
+        c.toBlob((blob) => {
+          const file = new File([blob], `camera-${Date.now()}.jpg`, { type: "image/jpeg" });
+          editorPendingImages.push({ file, previewUrl: URL.createObjectURL(file), isCover: false });
+          renderEditorMedia();
+          stopWebcam();
+        }, "image/jpeg", 0.92);
+      });
+
+      function addSelectedPhotos(fileList) {
+        Array.from(fileList).forEach((file) => {
+          editorPendingImages.push({ file, previewUrl: URL.createObjectURL(file), isCover: false });
+        });
+        renderEditorMedia();
+      }
+
+      photoUploadInput.addEventListener("change", () => {
+        addSelectedPhotos(photoUploadInput.files);
+        photoUploadInput.value = "";
+      });
+
+      mobileCameraInput.addEventListener("change", () => {
+        addSelectedPhotos(mobileCameraInput.files);
+        mobileCameraInput.value = "";
+      });
+
+      videoUploadInput.addEventListener("change", () => {
+        Array.from(videoUploadInput.files).forEach((file) => {
+          editorPendingVideos.push({ file });
+        });
+        videoUploadInput.value = "";
+        renderEditorMedia();
+      });
+
       openLoginBtn.addEventListener("click", () => { loginError.textContent = ""; loginModal.classList.add("open"); });
       loginCloseBtn.addEventListener("click", closeAllModals);
 
@@ -1766,22 +1848,6 @@
       openAddModalBtn.addEventListener("click", () => openEditor(null));
       editorCloseBtn.addEventListener("click", closeAllModals);
 
-      photoUploadInput.addEventListener("change", () => {
-        Array.from(photoUploadInput.files).forEach((file) => {
-          editorPendingImages.push({ file, previewUrl: URL.createObjectURL(file), isCover: false });
-        });
-        photoUploadInput.value = "";
-        renderEditorMedia();
-      });
-
-      videoUploadInput.addEventListener("change", () => {
-        Array.from(videoUploadInput.files).forEach((file) => {
-          editorPendingVideos.push({ file });
-        });
-        videoUploadInput.value = "";
-        renderEditorMedia();
-      });
-
       editorModal.addEventListener("click", (e) => {
         const btn = e.target.closest(".photo-remove-btn");
         if (!btn) return;
@@ -1803,7 +1869,6 @@
         editorSubmitBtn.textContent = "Saving & uploading media...";
 
         try {
-          // Upload generated cover first (if any), keep existing images, then other new photos
           const coverPending = editorPendingImages.filter((p) => p.isCover);
           const otherPending = editorPendingImages.filter((p) => !p.isCover);
 
@@ -1844,10 +1909,12 @@
       [detailModal, loginModal, editorModal].forEach((m) => {
         m.addEventListener("click", (e) => { if (e.target === m) closeAllModals(); });
       });
+      cameraModal.addEventListener("click", (e) => { if (e.target === cameraModal) stopWebcam(); });
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           if (photoLightbox.classList.contains("open")) photoLightbox.classList.remove("open");
+          else if (cameraModal.classList.contains("open")) stopWebcam();
           else closeAllModals();
         }
         if (detailModal.classList.contains("open") && !photoLightbox.classList.contains("open")) {
