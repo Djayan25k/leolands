@@ -3,75 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Marketplace — Lands, New & Used Items</title>
+  <title>My Marketplace — Lands, Vehicles, New & Used Items</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
-  
     const SUPABASE_URL = "https://djouzoaguzdhancmatbj.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_rHDmXXPuhcGEaGnZmW_aQg_lIGDUFDe";
-    
-    const SAMPLE_LISTINGS = [
-      {
-        id: "LND-001",
-        category: "Lands",
-        title: "12.5 Perch Residential Land — Gampaha Town",
-        priceNumeric: 650000,
-        priceText: "Rs. 650,000 / perch",
-        location: "Gampaha",
-        status: "Available",
-        description:
-          "Clear freehold (Sinnakkara) deed residential plot 1.5 km from Gampaha town.\n\n" +
-          "• 12.5 Perches flat, high ground\n• 20ft carpeted access road\n• Electricity & pipe-borne water",
-        images: [
-          "https://placehold.co/900x600/d1fae5/065f46?text=Gampaha+Land+-+Front+View",
-          "https://placehold.co/900x600/bbf7d0/14532d?text=Gampaha+Land+-+Access+Road"
-        ]
-      },
-      {
-        id: "LND-002",
-        category: "Lands",
-        title: "15 Perch Coconut Land — Near Pannala Town",
-        priceNumeric: 275000,
-        priceText: "Rs. 275,000 / perch",
-        location: "Pannala",
-        status: "Available",
-        description:
-          "Fertile 15-perch land block 5 minutes from Pannala town.\n\n• Clear title deeds\n• Electricity & well water",
-        images: [
-          "https://placehold.co/900x600/dcfce7/166534?text=Pannala+Land+-+Main+View",
-          "https://placehold.co/900x600/fef3c7/92400e?text=Pannala+Land+-+Trees"
-        ]
-      },
-      {
-        id: "USD-001",
-        category: "Used Items",
-        title: "Used Teak Wood 6-Seater Dining Table & Chairs",
-        priceNumeric: 68000,
-        priceText: "Rs. 68,000",
-        location: "Gampaha",
-        status: "Sold",
-        description:
-          "Solid seasoned teak wood 6-seater dining table with 6 cushioned chairs. Carefully used indoors.",
-        images: [
-          "https://placehold.co/900x600/ffedd5/9a3412?text=Used+Teak+Dining+Table"
-        ]
-      },
-      {
-        id: "NEW-001",
-        category: "New Items",
-        title: "Brand New 18V Cordless Brushless Drill Kit",
-        priceNumeric: 24500,
-        priceText: "Rs. 24,500",
-        location: "Pannala",
-        status: "Available",
-        description:
-          "Factory-sealed 18V brushless cordless drill set with 2 batteries, fast charger, and carry case.",
-        images: [
-          "https://placehold.co/900x600/dbeafe/1e40af?text=New+18V+Cordless+Drill+Kit"
-        ]
-      }
-    ];
+    const STORAGE_BUCKET = "listing-photos";
+    const WHATSAPP_NUMBER = "94762560712";
+    const CALL_NUMBER = "+94775376132";
   </script>
 
   <style>
@@ -201,7 +141,7 @@
     .filters-bar {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 12px; margin-bottom: 16px; display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; align-items: end;
     }
     .filter-group { display: flex; flex-direction: column; gap: 4px; }
     .filter-group label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
@@ -232,10 +172,15 @@
       position: absolute; top: 10px; left: 10px; background: rgba(17, 24, 39, 0.82);
       color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 6px;
     }
-    .photo-count-badge {
-      position: absolute; bottom: 8px; right: 8px; background: rgba(17, 24, 39, 0.75);
-      color: #fff; font-size: 0.72rem; font-weight: 600; padding: 3px 7px; border-radius: 6px;
+    .media-badges {
+      position: absolute; bottom: 8px; right: 8px; display: flex; gap: 5px;
     }
+    .media-badge {
+      background: rgba(17, 24, 39, 0.78); color: #fff; font-size: 0.72rem;
+      font-weight: 600; padding: 3px 7px; border-radius: 6px;
+    }
+    .media-badge.video { background: rgba(220, 38, 38, 0.9); }
+
     .sold-overlay {
       position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35);
       display: flex; align-items: center; justify-content: center; pointer-events: none;
@@ -247,7 +192,7 @@
     }
 
     .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .card-price { font-size: 1.08rem; font-weight: 800; }
+    .card-price { font-size: 1.05rem; font-weight: 800; }
     .card.is-sold .card-price { color: var(--muted); text-decoration: line-through; }
     .card-title {
       font-size: 0.95rem; font-weight: 600;
@@ -283,13 +228,13 @@
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--surface); width: 100%; max-width: 920px; max-height: 92vh;
+      background: var(--surface); width: 100%; max-width: 960px; max-height: 92vh;
       border-radius: 14px; overflow: hidden; display: grid;
       grid-template-columns: 1.15fr 1fr; position: relative;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
     .modal-box {
-      background: var(--surface); width: 100%; max-width: 540px; max-height: 92vh;
+      background: var(--surface); width: 100%; max-width: 560px; max-height: 92vh;
       overflow-y: auto; border-radius: 14px; padding: 20px; position: relative;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
@@ -302,10 +247,10 @@
 
     /* Gallery */
     .modal-gallery { background: #111827; display: flex; flex-direction: column; justify-content: space-between; min-height: 280px; }
-    .gallery-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 250px; max-height: 460px; overflow: hidden; }
-    .gallery-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .gallery-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 260px; max-height: 480px; overflow: hidden; }
+    .gallery-stage img, .gallery-stage video { width: 100%; height: 100%; max-height: 480px; object-fit: contain; display: block; }
     .gallery-nav {
-      position: absolute; top: 50%; transform: translateY(-50%);
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
       width: 40px; height: 40px; border-radius: 50%; border: none;
       background: rgba(255, 255, 255, 0.88); font-size: 20px; cursor: pointer;
       display: grid; place-items: center;
@@ -313,13 +258,15 @@
     .gallery-nav.prev { left: 10px; }
     .gallery-nav.next { right: 10px; }
     .gallery-counter {
-      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: 10px; left: 10px; z-index: 5;
       background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
     }
     .gallery-thumbs { display: flex; gap: 8px; padding: 10px; background: #0b0f19; overflow-x: auto; }
     .gallery-thumb {
-      width: 58px; height: 44px; border-radius: 6px; overflow: hidden;
+      width: 62px; height: 46px; border-radius: 6px; overflow: hidden;
       border: 2px solid transparent; cursor: pointer; flex-shrink: 0; opacity: 0.6;
+      background: #1f2937; color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700;
     }
     .gallery-thumb.active { border-color: var(--primary); opacity: 1; }
     .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -332,13 +279,19 @@
     .pill-available { background: #dcfce7; color: var(--available); }
     .pill-sold { background: #fee2e2; color: var(--sold); }
     .pill-id { background: var(--bg); color: var(--muted); font-family: monospace; }
-    .modal-title { font-size: 1.25rem; font-weight: 700; }
-    .modal-price { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
-    .modal-location {
-      display: flex; align-items: center; gap: 6px; font-size: 0.92rem;
-      color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    .modal-title { font-size: 1.22rem; font-weight: 700; }
+    .modal-price { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .modal-location-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 0.92rem; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    .modal-description { font-size: 0.94rem; white-space: pre-line; flex: 1; }
+    .modal-location { display: flex; align-items: center; gap: 6px; }
+    .map-link-btn {
+      font-size: 0.82rem; font-weight: 700; color: var(--primary); text-decoration: none;
+      background: #e7f3ff; padding: 5px 10px; border-radius: 8px;
+    }
+    .modal-description { font-size: 0.94rem; white-space: pre-line; flex: 1; word-break: break-word; }
+
     .modal-actions {
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
       padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto;
@@ -346,10 +299,11 @@
     .btn-action {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 12px 14px; border-radius: 10px; font-size: 0.94rem; font-weight: 700;
-      text-decoration: none; color: #fff;
+      text-decoration: none; color: #fff; border: none; cursor: pointer;
     }
     .btn-whatsapp { background: var(--whatsapp); }
     .btn-call { background: var(--primary); }
+    .btn-share { grid-column: 1 / -1; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 9px; font-size: 0.88rem; }
 
     /* Forms */
     .form-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 14px; padding-right: 34px; }
@@ -364,13 +318,14 @@
     .field textarea { min-height: 92px; resize: vertical; }
     .photo-preview-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .photo-preview-item {
-      position: relative; width: 74px; height: 58px; border-radius: 8px;
-      overflow: hidden; border: 1px solid var(--border);
+      position: relative; width: 76px; height: 58px; border-radius: 8px;
+      overflow: hidden; border: 1px solid var(--border); background: #111827;
+      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem;
     }
     .photo-preview-item img { width: 100%; height: 100%; object-fit: cover; }
     .photo-remove-btn {
       position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%;
-      border: none; background: rgba(0, 0, 0, 0.78); color: #fff; font-size: 13px;
+      border: none; background: rgba(0, 0, 0, 0.8); color: #fff; font-size: 13px;
       cursor: pointer; display: grid; place-items: center;
     }
     .form-error { color: var(--sold); font-size: 0.85rem; font-weight: 600; }
@@ -389,13 +344,12 @@
 </head>
 <body>
 
-  <!-- Admin Toolbar (visible only when logged in) -->
+  <!-- Admin Toolbar -->
   <div class="admin-bar" id="adminBar">
     <div class="admin-bar-inner">
       <div><strong>Admin Mode</strong> — <span id="adminEmailLabel"></span></div>
       <div class="admin-bar-actions">
         <button type="button" class="btn btn-success" id="openAddModalBtn">+ Add Listing</button>
-        <button type="button" class="btn btn-ghost" id="seedSamplesBtn" style="display:none;">Load 4 Sample Items</button>
         <button type="button" class="btn btn-ghost" id="logoutBtn">Logout</button>
       </div>
     </div>
@@ -418,7 +372,7 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <input type="text" id="searchInput" class="search-input" placeholder="Search lands, items, locations, or ID..." />
+        <input type="text" id="searchInput" class="search-input" placeholder="Search lands, vehicles, locations, or ID..." />
         <button type="button" id="clearSearchBtn" class="clear-search" aria-label="Clear search">&times;</button>
       </div>
     </div>
@@ -428,6 +382,7 @@
     <nav class="tabs" id="categoryTabs">
       <button type="button" class="tab-btn active" data-category="All">All</button>
       <button type="button" class="tab-btn" data-category="Lands">Lands</button>
+      <button type="button" class="tab-btn" data-category="Vehicles">Vehicles</button>
       <button type="button" class="tab-btn" data-category="Used Items">Used Items</button>
       <button type="button" class="tab-btn" data-category="New Items">New Items</button>
     </nav>
@@ -451,7 +406,16 @@
 
       <div class="filter-group">
         <label for="maxPriceFilter">Max Price (Rs.)</label>
-        <input type="number" id="maxPriceFilter" class="filter-control" placeholder="e.g. 500000" min="0" step="1000" />
+        <input type="number" id="maxPriceFilter" class="filter-control" placeholder="e.g. 8000000" min="0" step="1000" />
+      </div>
+
+      <div class="filter-group">
+        <label for="sortFilter">Sort By</label>
+        <select id="sortFilter" class="filter-control">
+          <option value="newest">Newest First</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
       </div>
 
       <button type="button" id="resetFiltersBtn" class="reset-btn">Reset Filters</button>
@@ -476,9 +440,10 @@
 
       <div class="modal-gallery">
         <div class="gallery-stage" id="galleryStage">
-          <img id="modalMainImg" src="" alt="" />
-          <button type="button" class="gallery-nav prev" id="prevImgBtn">&#10094;</button>
-          <button type="button" class="gallery-nav next" id="nextImgBtn">&#10095;</button>
+          <img id="modalMainImg" src="" alt="" style="display:none;" />
+          <video id="modalMainVideo" controls playsinline style="display:none;"></video>
+          <button type="button" class="gallery-nav prev" id="prevMediaBtn">&#10094;</button>
+          <button type="button" class="gallery-nav next" id="nextMediaBtn">&#10095;</button>
           <div class="gallery-counter" id="galleryCounter">1 / 1</div>
           <div class="sold-overlay" id="modalSoldOverlay" style="display:none;"><span class="sold-stamp">SOLD</span></div>
         </div>
@@ -493,21 +458,29 @@
         </div>
         <h2 class="modal-title" id="modalTitle"></h2>
         <div class="modal-price" id="modalPrice"></div>
-        <div class="modal-location">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-          </svg>
-          <span id="modalLocation"></span>
+        <div class="modal-location-row">
+          <div class="modal-location">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span id="modalLocation"></span>
+          </div>
+          <a href="#" id="modalMapLink" class="map-link-btn" target="_blank" rel="noopener noreferrer" style="display:none;">
+            📍 Open Google Maps
+          </a>
         </div>
         <div class="modal-description" id="modalDescription"></div>
 
         <div class="modal-actions">
           <a href="#" id="whatsappBtn" class="btn-action btn-whatsapp" target="_blank" rel="noopener noreferrer">
-            <span>Chat on WhatsApp</span>
+            Chat on WhatsApp
           </a>
-          <a href="tel:+94775376132" class="btn-action btn-call">
-            <span>Call Now</span>
+          <a href="tel:+94775376132" id="callBtn" class="btn-action btn-call">
+            Call Now
           </a>
+          <button type="button" id="shareListingBtn" class="btn-action btn-share">
+            Copy Shareable Link
+          </button>
         </div>
       </div>
     </div>
@@ -542,12 +515,13 @@
         <div class="form-row-2">
           <div class="field">
             <label for="fieldId">Listing ID</label>
-            <input type="text" id="fieldId" required placeholder="e.g. LND-003" />
+            <input type="text" id="fieldId" required placeholder="e.g. 261230WEN00" />
           </div>
           <div class="field">
             <label for="fieldCategory">Category</label>
             <select id="fieldCategory" required>
               <option value="Lands">Lands</option>
+              <option value="Vehicles">Vehicles</option>
               <option value="Used Items">Used Items</option>
               <option value="New Items">New Items</option>
             </select>
@@ -556,7 +530,7 @@
 
         <div class="field">
           <label for="fieldTitle">Short Title</label>
-          <input type="text" id="fieldTitle" required placeholder="e.g. 12 Perch Land Near Gampaha" />
+          <input type="text" id="fieldTitle" required placeholder="e.g. 12 Perch Land Near Wennappuwa" />
         </div>
 
         <div class="form-row-2">
@@ -565,15 +539,15 @@
             <input type="text" id="fieldPriceText" required placeholder="e.g. Rs. 450,000 / perch" />
           </div>
           <div class="field">
-            <label for="fieldPriceNumeric">Numeric Price (for filter)</label>
-            <input type="number" id="fieldPriceNumeric" required min="0" placeholder="e.g. 450000" />
+            <label for="fieldPriceNumeric">Numeric Price (0 if Contact)</label>
+            <input type="number" id="fieldPriceNumeric" required min="0" value="0" />
           </div>
         </div>
 
         <div class="form-row-2">
           <div class="field">
             <label for="fieldLocation">Location</label>
-            <input type="text" id="fieldLocation" required placeholder="e.g. Gampaha" />
+            <input type="text" id="fieldLocation" required placeholder="e.g. Wennappuwa" />
           </div>
           <div class="field">
             <label for="fieldStatus">Status</label>
@@ -585,14 +559,25 @@
         </div>
 
         <div class="field">
-          <label for="fieldDescription">Full Description</label>
-          <textarea id="fieldDescription" placeholder="Size, road width, deeds, condition, delivery info..."></textarea>
+          <label for="fieldMapUrl">Google Maps Link (optional)</label>
+          <input type="url" id="fieldMapUrl" placeholder="https://maps.app.goo.gl/..." />
         </div>
 
         <div class="field">
-          <label for="photoUploadInput">Upload Photos (from phone or PC)</label>
+          <label for="fieldDescription">Full Description</label>
+          <textarea id="fieldDescription" placeholder="Size, road width, deeds, condition, contact..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photoUploadInput">Upload Photos</label>
           <input type="file" id="photoUploadInput" accept="image/*" multiple />
           <div class="photo-preview-list" id="photoPreviewList"></div>
+        </div>
+
+        <div class="field">
+          <label for="videoUploadInput">Upload Videos (.mp4, optional)</label>
+          <input type="file" id="videoUploadInput" accept="video/mp4,video/webm,video/*" multiple />
+          <div class="photo-preview-list" id="videoPreviewList"></div>
         </div>
 
         <div class="form-error" id="editorError"></div>
@@ -603,7 +588,7 @@
 
   <script>
     (function () {
-      const WHATSAPP_NUMBER = "94762560712";
+      const STORAGE_BASE = `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/`;
       const FALLBACK_IMG =
         "data:image/svg+xml;charset=UTF-8," +
         encodeURIComponent(
@@ -614,28 +599,24 @@
           </svg>`
         );
 
-      const isConfigured =
-        SUPABASE_URL &&
-        SUPABASE_ANON_KEY &&
-        !SUPABASE_URL.includes("YOUR_SUPABASE") &&
-        !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
-
-      const sb = isConfigured && window.supabase
-        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-        : null;
+      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
       let LISTINGS = [];
       let currentUser = null;
       let editingId = null;
-      let editorExistingUrls = [];
-      let editorPendingFiles = []; // { file, previewUrl }
 
-      const state = { category: "All", location: "All", status: "All", maxPrice: "", search: "" };
+      let editorExistingImages = [];
+      let editorPendingImages = [];
+      let editorExistingVideos = [];
+      let editorPendingVideos = [];
+
+      const state = { category: "All", location: "All", status: "All", maxPrice: "", sort: "newest", search: "" };
       let activeItem = null;
-      let activeImageIndex = 0;
+      let activeMediaList = [];
+      let activeMediaIndex = 0;
       let touchStartX = 0;
 
-      // DOM refs
+      // DOM Refs
       const gridEl = document.getElementById("listingsGrid");
       const resultsCountEl = document.getElementById("resultsCount");
       const searchInput = document.getElementById("searchInput");
@@ -644,6 +625,7 @@
       const locationFilter = document.getElementById("locationFilter");
       const statusFilter = document.getElementById("statusFilter");
       const maxPriceFilter = document.getElementById("maxPriceFilter");
+      const sortFilter = document.getElementById("sortFilter");
       const resetFiltersBtn = document.getElementById("resetFiltersBtn");
       const brandReset = document.getElementById("brandReset");
 
@@ -652,14 +634,14 @@
       const openLoginBtn = document.getElementById("openLoginBtn");
       const logoutBtn = document.getElementById("logoutBtn");
       const openAddModalBtn = document.getElementById("openAddModalBtn");
-      const seedSamplesBtn = document.getElementById("seedSamplesBtn");
 
       // Detail modal
       const detailModal = document.getElementById("detailModal");
       const detailCloseBtn = document.getElementById("detailCloseBtn");
       const modalMainImg = document.getElementById("modalMainImg");
-      const prevImgBtn = document.getElementById("prevImgBtn");
-      const nextImgBtn = document.getElementById("nextImgBtn");
+      const modalMainVideo = document.getElementById("modalMainVideo");
+      const prevMediaBtn = document.getElementById("prevMediaBtn");
+      const nextMediaBtn = document.getElementById("nextMediaBtn");
       const galleryCounter = document.getElementById("galleryCounter");
       const galleryThumbs = document.getElementById("galleryThumbs");
       const galleryStage = document.getElementById("galleryStage");
@@ -670,8 +652,10 @@
       const modalTitle = document.getElementById("modalTitle");
       const modalPrice = document.getElementById("modalPrice");
       const modalLocation = document.getElementById("modalLocation");
+      const modalMapLink = document.getElementById("modalMapLink");
       const modalDescription = document.getElementById("modalDescription");
       const whatsappBtn = document.getElementById("whatsappBtn");
+      const shareListingBtn = document.getElementById("shareListingBtn");
 
       // Login modal
       const loginModal = document.getElementById("loginModal");
@@ -694,9 +678,12 @@
       const fieldPriceNumeric = document.getElementById("fieldPriceNumeric");
       const fieldLocation = document.getElementById("fieldLocation");
       const fieldStatus = document.getElementById("fieldStatus");
+      const fieldMapUrl = document.getElementById("fieldMapUrl");
       const fieldDescription = document.getElementById("fieldDescription");
       const photoUploadInput = document.getElementById("photoUploadInput");
       const photoPreviewList = document.getElementById("photoPreviewList");
+      const videoUploadInput = document.getElementById("videoUploadInput");
+      const videoPreviewList = document.getElementById("videoPreviewList");
       const editorError = document.getElementById("editorError");
       const editorSubmitBtn = document.getElementById("editorSubmitBtn");
 
@@ -709,6 +696,12 @@
           .replace(/'/g, "&#39;");
       }
 
+      function resolveMediaUrl(path) {
+        if (!path) return FALLBACK_IMG;
+        if (/^(https?:\/\/|data:|blob:)/i.test(path)) return path;
+        return STORAGE_BASE + path.replace(/^\/+/, "");
+      }
+
       function mapRow(row) {
         return {
           id: row.id,
@@ -718,23 +711,20 @@
           priceText: row.price_text,
           location: row.location,
           status: row.status,
+          mapUrl: row.map_url || "",
           description: row.description || "",
-          images: Array.isArray(row.images) ? row.images : []
+          images: Array.isArray(row.images) ? row.images : [],
+          videos: Array.isArray(row.videos) ? row.videos : [],
+          createdAt: row.created_at || ""
         };
       }
 
       async function loadListings() {
-        if (!sb) {
-          LISTINGS = SAMPLE_LISTINGS.slice();
-          populateLocations();
-          renderListings();
-          return;
-        }
-
         const { data, error } = await sb
           .from("listings")
           .select("*")
-          .order("created_at", { ascending: false });
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: false });
 
         if (error) {
           resultsCountEl.textContent = "Error loading listings: " + error.message;
@@ -742,9 +732,18 @@
         }
 
         LISTINGS = (data || []).map(mapRow);
-        seedSamplesBtn.style.display = currentUser && LISTINGS.length === 0 ? "inline-flex" : "none";
         populateLocations();
+        updateTabCounts();
         renderListings();
+        checkUrlItemParam();
+      }
+
+      function updateTabCounts() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const cat = btn.dataset.category;
+          const count = cat === "All" ? LISTINGS.length : LISTINGS.filter((i) => i.category === cat).length;
+          btn.textContent = `${cat} (${count})`;
+        });
       }
 
       function populateLocations() {
@@ -764,17 +763,27 @@
       function getFilteredListings() {
         const q = state.search.trim().toLowerCase();
         const maxP = state.maxPrice !== "" ? Number(state.maxPrice) : null;
-        return LISTINGS.filter((item) => {
+
+        let list = LISTINGS.filter((item) => {
           if (state.category !== "All" && item.category !== state.category) return false;
           if (state.location !== "All" && item.location !== state.location) return false;
           if (state.status !== "All" && item.status.toLowerCase() !== state.status.toLowerCase()) return false;
-          if (maxP !== null && !Number.isNaN(maxP) && item.priceNumeric > maxP) return false;
+          if (maxP !== null && !Number.isNaN(maxP)) {
+            if (item.priceNumeric <= 0 || item.priceNumeric > maxP) return false;
+          }
           if (q) {
             const hay = `${item.id} ${item.title} ${item.location} ${item.category} ${item.description}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
         });
+
+        if (state.sort === "price-asc") {
+          list = list.slice().sort((a, b) => (a.priceNumeric || Infinity) - (b.priceNumeric || Infinity));
+        } else if (state.sort === "price-desc") {
+          list = list.slice().sort((a, b) => (b.priceNumeric || 0) - (a.priceNumeric || 0));
+        }
+        return list;
       }
 
       function renderListings() {
@@ -784,8 +793,8 @@
         if (filtered.length === 0) {
           gridEl.innerHTML = `
             <div class="empty-state">
-              <h3>No listings found</h3>
-              <p>${LISTINGS.length === 0 && currentUser ? 'Click "+ Add Listing" or "Load 4 Sample Items" above to get started.' : "Try adjusting your search or filters."}</p>
+              <h3>No matching listings found</h3>
+              <p>Try clearing your search or adjusting the filters above.</p>
             </div>`;
           return;
         }
@@ -793,8 +802,9 @@
         gridEl.innerHTML = filtered
           .map((item) => {
             const isSold = item.status.toLowerCase() === "sold";
-            const thumb = item.images && item.images.length ? item.images[0] : FALLBACK_IMG;
-            const photoCount = item.images ? item.images.length : 0;
+            const thumb = item.images.length ? resolveMediaUrl(item.images[0]) : FALLBACK_IMG;
+            const photoCount = item.images.length;
+            const videoCount = item.videos.length;
 
             return `
               <article class="card ${isSold ? "is-sold" : ""}" data-id="${escapeHtml(item.id)}">
@@ -802,7 +812,10 @@
                   <div class="card-thumb">
                     <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
                     <span class="category-badge">${escapeHtml(item.category)}</span>
-                    ${photoCount > 1 ? `<span class="photo-count-badge">${photoCount} photos</span>` : ""}
+                    <div class="media-badges">
+                      ${videoCount > 0 ? `<span class="media-badge video">▶ Video</span>` : ""}
+                      ${photoCount > 1 ? `<span class="media-badge">${photoCount} photos</span>` : ""}
+                    </div>
                     ${isSold ? `<div class="sold-overlay"><span class="sold-stamp">SOLD</span></div>` : ""}
                   </div>
                   <div class="card-body">
@@ -832,24 +845,40 @@
           .join("");
       }
 
-      // Detail Modal
+      // Detail Modal Gallery (Photos + Videos)
       function updateModalGallery() {
         if (!activeItem) return;
-        const images = activeItem.images && activeItem.images.length ? activeItem.images : [FALLBACK_IMG];
-        const total = images.length;
-        if (activeImageIndex < 0) activeImageIndex = total - 1;
-        if (activeImageIndex >= total) activeImageIndex = 0;
+        const total = activeMediaList.length;
+        if (activeMediaIndex < 0) activeMediaIndex = total - 1;
+        if (activeMediaIndex >= total) activeMediaIndex = 0;
 
-        modalMainImg.src = images[activeImageIndex];
-        modalMainImg.onerror = function () { this.onerror = null; this.src = FALLBACK_IMG; };
-        galleryCounter.textContent = `${activeImageIndex + 1} / ${total}`;
-        prevImgBtn.style.display = total > 1 ? "grid" : "none";
-        nextImgBtn.style.display = total > 1 ? "grid" : "none";
+        const current = activeMediaList[activeMediaIndex] || { type: "image", src: FALLBACK_IMG };
+        modalMainVideo.pause();
+
+        if (current.type === "video") {
+          modalMainImg.style.display = "none";
+          modalMainVideo.style.display = "block";
+          modalMainVideo.src = current.src;
+        } else {
+          modalMainVideo.style.display = "none";
+          modalMainVideo.removeAttribute("src");
+          modalMainImg.style.display = "block";
+          modalMainImg.src = current.src;
+          modalMainImg.onerror = function () { this.onerror = null; this.src = FALLBACK_IMG; };
+        }
+
+        galleryCounter.textContent = `${activeMediaIndex + 1} / ${total}`;
+        prevMediaBtn.style.display = total > 1 ? "grid" : "none";
+        nextMediaBtn.style.display = total > 1 ? "grid" : "none";
         galleryCounter.style.display = total > 1 ? "block" : "none";
 
         galleryThumbs.style.display = total > 1 ? "flex" : "none";
-        galleryThumbs.innerHTML = images
-          .map((src, idx) => `<div class="gallery-thumb ${idx === activeImageIndex ? "active" : ""}" data-idx="${idx}"><img src="${escapeHtml(src)}" /></div>`)
+        galleryThumbs.innerHTML = activeMediaList
+          .map((m, idx) =>
+            m.type === "video"
+              ? `<div class="gallery-thumb ${idx === activeMediaIndex ? "active" : ""}" data-idx="${idx}">▶ Video</div>`
+              : `<div class="gallery-thumb ${idx === activeMediaIndex ? "active" : ""}" data-idx="${idx}"><img src="${escapeHtml(m.src)}" /></div>`
+          )
           .join("");
       }
 
@@ -857,7 +886,13 @@
         const item = LISTINGS.find((x) => x.id === id);
         if (!item) return;
         activeItem = item;
-        activeImageIndex = 0;
+        activeMediaIndex = 0;
+        activeMediaList = [
+          ...item.images.map((src) => ({ type: "image", src: resolveMediaUrl(src) })),
+          ...item.videos.map((src) => ({ type: "video", src: resolveMediaUrl(src) }))
+        ];
+        if (activeMediaList.length === 0) activeMediaList = [{ type: "image", src: FALLBACK_IMG }];
+
         const isSold = item.status.toLowerCase() === "sold";
         modalSoldOverlay.style.display = isSold ? "flex" : "none";
         modalCategory.textContent = item.category;
@@ -867,14 +902,26 @@
         modalTitle.textContent = item.title;
         modalPrice.textContent = item.priceText;
         modalLocation.textContent = item.location;
+
+        if (item.mapUrl) {
+          modalMapLink.href = item.mapUrl;
+          modalMapLink.style.display = "inline-block";
+        } else {
+          modalMapLink.style.display = "none";
+        }
+
         modalDescription.textContent = item.description;
         whatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi, I'm interested in: ${item.id} - ${item.title}`)}`;
+        document.getElementById("callBtn").href = `tel:${CALL_NUMBER}`;
+        shareListingBtn.textContent = "Copy Shareable Link";
+
         updateModalGallery();
         detailModal.classList.add("open");
         document.body.style.overflow = "hidden";
       }
 
       function closeAllModals() {
+        modalMainVideo.pause();
         detailModal.classList.remove("open");
         loginModal.classList.remove("open");
         editorModal.classList.remove("open");
@@ -882,49 +929,70 @@
         activeItem = null;
       }
 
-      // Admin UI Sync
+      function checkUrlItemParam() {
+        const params = new URLSearchParams(window.location.search);
+        const itemId = params.get("item");
+        if (itemId && !detailModal.classList.contains("open")) {
+          openDetailModal(itemId);
+        }
+      }
+
+      // Admin UI
       function updateAdminUI(user) {
         currentUser = user || null;
         adminBar.classList.toggle("active", Boolean(currentUser));
         adminEmailLabel.textContent = currentUser ? currentUser.email : "";
         openLoginBtn.style.display = currentUser ? "none" : "inline";
-        seedSamplesBtn.style.display = currentUser && LISTINGS.length === 0 ? "inline-flex" : "none";
         renderListings();
       }
 
       async function initAuth() {
-        if (!sb) return;
         const { data } = await sb.auth.getSession();
         updateAdminUI(data?.session?.user || null);
-        sb.auth.onAuthStateChange((_event, session) => {
-          updateAdminUI(session?.user || null);
-        });
+        sb.auth.onAuthStateChange((_e, session) => updateAdminUI(session?.user || null));
       }
 
-      // Photo Preview in Editor
-      function renderEditorPhotos() {
-        const existingHtml = editorExistingUrls.map(
+      function renderEditorMedia() {
+        const imgExisting = editorExistingImages.map(
           (url, idx) => `
             <div class="photo-preview-item">
-              <img src="${escapeHtml(url)}" />
-              <button type="button" class="photo-remove-btn" data-type="existing" data-idx="${idx}">&times;</button>
+              <img src="${escapeHtml(resolveMediaUrl(url))}" />
+              <button type="button" class="photo-remove-btn" data-media="img" data-type="existing" data-idx="${idx}">&times;</button>
             </div>`
         );
-        const pendingHtml = editorPendingFiles.map(
+        const imgPending = editorPendingImages.map(
           (obj, idx) => `
             <div class="photo-preview-item">
               <img src="${obj.previewUrl}" />
-              <button type="button" class="photo-remove-btn" data-type="pending" data-idx="${idx}">&times;</button>
+              <button type="button" class="photo-remove-btn" data-media="img" data-type="pending" data-idx="${idx}">&times;</button>
             </div>`
         );
-        photoPreviewList.innerHTML = [...existingHtml, ...pendingHtml].join("");
+        photoPreviewList.innerHTML = [...imgExisting, ...imgPending].join("");
+
+        const vidExisting = editorExistingVideos.map(
+          (url, idx) => `
+            <div class="photo-preview-item">
+              <span>▶ MP4</span>
+              <button type="button" class="photo-remove-btn" data-media="vid" data-type="existing" data-idx="${idx}">&times;</button>
+            </div>`
+        );
+        const vidPending = editorPendingVideos.map(
+          (obj, idx) => `
+            <div class="photo-preview-item">
+              <span>▶ New</span>
+              <button type="button" class="photo-remove-btn" data-media="vid" data-type="pending" data-idx="${idx}">&times;</button>
+            </div>`
+        );
+        videoPreviewList.innerHTML = [...vidExisting, ...vidPending].join("");
       }
 
       function openEditor(item = null) {
         editorError.textContent = "";
         photoUploadInput.value = "";
-        editorPendingFiles.forEach((p) => URL.revokeObjectURL(p.previewUrl));
-        editorPendingFiles = [];
+        videoUploadInput.value = "";
+        editorPendingImages.forEach((p) => URL.revokeObjectURL(p.previewUrl));
+        editorPendingImages = [];
+        editorPendingVideos = [];
 
         if (item) {
           editingId = item.id;
@@ -937,8 +1005,10 @@
           fieldPriceNumeric.value = item.priceNumeric;
           fieldLocation.value = item.location;
           fieldStatus.value = item.status;
+          fieldMapUrl.value = item.mapUrl || "";
           fieldDescription.value = item.description;
-          editorExistingUrls = item.images.slice();
+          editorExistingImages = item.images.slice();
+          editorExistingVideos = item.videos.slice();
         } else {
           editingId = null;
           editorTitle.textContent = "Add New Listing";
@@ -947,36 +1017,37 @@
           fieldCategory.value = "Lands";
           fieldTitle.value = "";
           fieldPriceText.value = "";
-          fieldPriceNumeric.value = "";
+          fieldPriceNumeric.value = "0";
           fieldLocation.value = "";
           fieldStatus.value = "Available";
+          fieldMapUrl.value = "";
           fieldDescription.value = "";
-          editorExistingUrls = [];
+          editorExistingImages = [];
+          editorExistingVideos = [];
         }
-        renderEditorPhotos();
+        renderEditorMedia();
         editorModal.classList.add("open");
         document.body.style.overflow = "hidden";
       }
 
-      async function uploadPendingPhotos() {
-        const uploadedUrls = [];
-        for (const item of editorPendingFiles) {
-          const ext = (item.file.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
-          const filePath = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-          const { error } = await sb.storage.from("listing-photos").upload(filePath, item.file, {
+      async function uploadPendingFiles(filesArr, folder) {
+        const uploadedPaths = [];
+        for (const entry of filesArr) {
+          const ext = (entry.file.name.split(".").pop() || "bin").replace(/[^a-zA-Z0-9]/g, "");
+          const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+          const { error } = await sb.storage.from(STORAGE_BUCKET).upload(filePath, entry.file, {
             cacheControl: "3600",
             upsert: false
           });
-          if (error) throw new Error("Photo upload failed: " + error.message);
-          const { data } = sb.storage.from("listing-photos").getPublicUrl(filePath);
-          uploadedUrls.push(data.publicUrl);
+          if (error) throw new Error("Upload failed: " + error.message);
+          uploadedPaths.push(filePath);
         }
-        return uploadedUrls;
+        return uploadedPaths;
       }
 
       async function toggleSold(id) {
         const item = LISTINGS.find((x) => x.id === id);
-        if (!item || !sb) return;
+        if (!item) return;
         const nextStatus = item.status.toLowerCase() === "sold" ? "Available" : "Sold";
         const { error } = await sb.from("listings").update({ status: nextStatus }).eq("id", id);
         if (error) alert(error.message);
@@ -984,7 +1055,7 @@
       }
 
       async function deleteListing(id) {
-        if (!sb || !confirm(`Delete listing ${id}? This cannot be undone.`)) return;
+        if (!confirm(`Delete listing ${id}? This cannot be undone.`)) return;
         const { error } = await sb.from("listings").delete().eq("id", id);
         if (error) alert(error.message);
         else await loadListings();
@@ -1016,11 +1087,12 @@
       locationFilter.addEventListener("change", () => { state.location = locationFilter.value; renderListings(); });
       statusFilter.addEventListener("change", () => { state.status = statusFilter.value; renderListings(); });
       maxPriceFilter.addEventListener("input", () => { state.maxPrice = maxPriceFilter.value; renderListings(); });
+      sortFilter.addEventListener("change", () => { state.sort = sortFilter.value; renderListings(); });
 
       function resetFilters() {
-        state.category = "All"; state.location = "All"; state.status = "All"; state.maxPrice = ""; state.search = "";
+        state.category = "All"; state.location = "All"; state.status = "All"; state.maxPrice = ""; state.sort = "newest"; state.search = "";
         searchInput.value = ""; clearSearchBtn.classList.remove("visible");
-        locationFilter.value = "All"; statusFilter.value = "All"; maxPriceFilter.value = "";
+        locationFilter.value = "All"; statusFilter.value = "All"; maxPriceFilter.value = ""; sortFilter.value = "newest";
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.category === "All"));
         renderListings();
       }
@@ -1042,29 +1114,32 @@
         if (clickable) openDetailModal(clickable.closest(".card").dataset.id);
       });
 
-      // Detail modal controls
       detailCloseBtn.addEventListener("click", closeAllModals);
-      prevImgBtn.addEventListener("click", () => { activeImageIndex--; updateModalGallery(); });
-      nextImgBtn.addEventListener("click", () => { activeImageIndex++; updateModalGallery(); });
+      prevMediaBtn.addEventListener("click", () => { activeMediaIndex--; updateModalGallery(); });
+      nextMediaBtn.addEventListener("click", () => { activeMediaIndex++; updateModalGallery(); });
       galleryThumbs.addEventListener("click", (e) => {
         const t = e.target.closest(".gallery-thumb");
-        if (t) { activeImageIndex = Number(t.dataset.idx); updateModalGallery(); }
+        if (t) { activeMediaIndex = Number(t.dataset.idx); updateModalGallery(); }
       });
+
       galleryStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
       galleryStage.addEventListener("touchend", (e) => {
         const diff = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diff) > 40) { activeImageIndex += diff < 0 ? 1 : -1; updateModalGallery(); }
+        if (Math.abs(diff) > 40) { activeMediaIndex += diff < 0 ? 1 : -1; updateModalGallery(); }
       }, { passive: true });
 
-      // Login modal
-      openLoginBtn.addEventListener("click", () => {
-        if (!sb) {
-          alert("Please add your SUPABASE_URL and SUPABASE_ANON_KEY inside index.html first.");
-          return;
+      shareListingBtn.addEventListener("click", async () => {
+        if (!activeItem) return;
+        const shareUrl = `${window.location.origin}${window.location.pathname}?item=${encodeURIComponent(activeItem.id)}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          shareListingBtn.textContent = "✓ Link Copied!";
+        } catch {
+          prompt("Copy this link:", shareUrl);
         }
-        loginError.textContent = "";
-        loginModal.classList.add("open");
       });
+
+      openLoginBtn.addEventListener("click", () => { loginError.textContent = ""; loginModal.classList.add("open"); });
       loginCloseBtn.addEventListener("click", closeAllModals);
 
       loginForm.addEventListener("submit", async (e) => {
@@ -1078,52 +1153,55 @@
         });
         loginSubmitBtn.disabled = false;
         loginSubmitBtn.textContent = "Sign In";
-        if (error) {
-          loginError.textContent = error.message;
-        } else {
-          closeAllModals();
-          await loadListings();
-        }
+        if (error) loginError.textContent = error.message;
+        else { closeAllModals(); await loadListings(); }
       });
 
-      logoutBtn.addEventListener("click", async () => {
-        await sb.auth.signOut();
-      });
+      logoutBtn.addEventListener("click", async () => { await sb.auth.signOut(); });
 
-      // Editor modal
       openAddModalBtn.addEventListener("click", () => openEditor(null));
       editorCloseBtn.addEventListener("click", closeAllModals);
 
       photoUploadInput.addEventListener("change", () => {
         Array.from(photoUploadInput.files).forEach((file) => {
-          editorPendingFiles.push({ file, previewUrl: URL.createObjectURL(file) });
+          editorPendingImages.push({ file, previewUrl: URL.createObjectURL(file) });
         });
         photoUploadInput.value = "";
-        renderEditorPhotos();
+        renderEditorMedia();
       });
 
-      photoPreviewList.addEventListener("click", (e) => {
+      videoUploadInput.addEventListener("change", () => {
+        Array.from(videoUploadInput.files).forEach((file) => {
+          editorPendingVideos.push({ file });
+        });
+        videoUploadInput.value = "";
+        renderEditorMedia();
+      });
+
+      editorModal.addEventListener("click", (e) => {
         const btn = e.target.closest(".photo-remove-btn");
         if (!btn) return;
         const idx = Number(btn.dataset.idx);
-        if (btn.dataset.type === "existing") {
-          editorExistingUrls.splice(idx, 1);
+        if (btn.dataset.media === "img") {
+          if (btn.dataset.type === "existing") editorExistingImages.splice(idx, 1);
+          else { URL.revokeObjectURL(editorPendingImages[idx].previewUrl); editorPendingImages.splice(idx, 1); }
         } else {
-          URL.revokeObjectURL(editorPendingFiles[idx].previewUrl);
-          editorPendingFiles.splice(idx, 1);
+          if (btn.dataset.type === "existing") editorExistingVideos.splice(idx, 1);
+          else editorPendingVideos.splice(idx, 1);
         }
-        renderEditorPhotos();
+        renderEditorMedia();
       });
 
       editorForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         editorError.textContent = "";
         editorSubmitBtn.disabled = true;
-        editorSubmitBtn.textContent = "Saving & uploading photos...";
+        editorSubmitBtn.textContent = "Saving & uploading media...";
 
         try {
-          const newUrls = await uploadPendingPhotos();
-          const allImages = [...editorExistingUrls, ...newUrls];
+          const newImgs = await uploadPendingFiles(editorPendingImages, "images/uploads");
+          const newVids = await uploadPendingFiles(editorPendingVideos, "videos/uploads");
+
           const payload = {
             id: fieldId.value.trim(),
             category: fieldCategory.value,
@@ -1132,16 +1210,16 @@
             price_numeric: Number(fieldPriceNumeric.value) || 0,
             location: fieldLocation.value.trim(),
             status: fieldStatus.value,
+            map_url: fieldMapUrl.value.trim(),
             description: fieldDescription.value.trim(),
-            images: allImages
+            images: [...editorExistingImages, ...newImgs],
+            videos: [...editorExistingVideos, ...newVids]
           };
 
-          let res;
-          if (editingId) {
-            res = await sb.from("listings").update(payload).eq("id", editingId);
-          } else {
-            res = await sb.from("listings").insert(payload);
-          }
+          const res = editingId
+            ? await sb.from("listings").update(payload).eq("id", editingId)
+            : await sb.from("listings").insert(payload);
+
           if (res.error) throw new Error(res.error.message);
 
           closeAllModals();
@@ -1154,26 +1232,6 @@
         }
       });
 
-      seedSamplesBtn.addEventListener("click", async () => {
-        if (!sb) return;
-        seedSamplesBtn.disabled = true;
-        const rows = SAMPLE_LISTINGS.map((x) => ({
-          id: x.id,
-          category: x.category,
-          title: x.title,
-          price_numeric: x.priceNumeric,
-          price_text: x.priceText,
-          location: x.location,
-          status: x.status,
-          description: x.description,
-          images: x.images
-        }));
-        const { error } = await sb.from("listings").insert(rows);
-        seedSamplesBtn.disabled = false;
-        if (error) alert(error.message);
-        else await loadListings();
-      });
-
       [detailModal, loginModal, editorModal].forEach((m) => {
         m.addEventListener("click", (e) => { if (e.target === m) closeAllModals(); });
       });
@@ -1181,12 +1239,11 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeAllModals();
         if (detailModal.classList.contains("open")) {
-          if (e.key === "ArrowLeft") { activeImageIndex--; updateModalGallery(); }
-          if (e.key === "ArrowRight") { activeImageIndex++; updateModalGallery(); }
+          if (e.key === "ArrowLeft") { activeMediaIndex--; updateModalGallery(); }
+          if (e.key === "ArrowRight") { activeMediaIndex++; updateModalGallery(); }
         }
       });
 
-      // Start
       initAuth();
       loadListings();
     })();
