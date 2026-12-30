@@ -399,9 +399,10 @@
       color: #fff; font-size: 26px; cursor: pointer; display: grid; place-items: center;
     }
 
-    /* Webcam Modal */
-    .camera-video { width: 100%; border-radius: 10px; background: #000; max-height: 60vh; object-fit: cover; }
-    .camera-actions { display: flex; gap: 10px; margin-top: 12px; justify-content: flex-end; }
+    /* Camera Modal (Photo & Video Recording) */
+    .camera-video { width: 100%; border-radius: 10px; background: #000; max-height: 58vh; object-fit: cover; }
+    .camera-actions { display: flex; gap: 10px; margin-top: 12px; justify-content: space-between; align-items: center; }
+    .rec-timer { font-weight: 800; color: var(--sold); font-size: 0.95rem; }
 
     /* Forms */
     .form-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 14px; padding-right: 34px; }
@@ -429,17 +430,18 @@
 
     .photo-preview-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .photo-preview-item {
-      position: relative; width: 84px; height: 63px; border-radius: 8px;
+      position: relative; width: 88px; height: 64px; border-radius: 8px;
       overflow: hidden; border: 1px solid var(--border); background: #111827;
-      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem;
+      color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 0.7rem; text-align: center; padding: 4px;
     }
-    .photo-preview-item img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-preview-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .cover-tag {
       position: absolute; bottom: 2px; left: 2px; background: #d97706; color: #fff;
-      font-size: 0.62rem; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+      font-size: 0.62rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; z-index: 2;
     }
     .photo-remove-btn {
-      position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%;
+      position: absolute; top: 2px; right: 2px; z-index: 2; width: 20px; height: 20px; border-radius: 50%;
       border: none; background: rgba(0, 0, 0, 0.82); color: #fff; font-size: 13px;
       cursor: pointer; display: grid; place-items: center;
     }
@@ -739,6 +741,7 @@
           <textarea id="fieldDescription" placeholder="Size, road width, deeds, condition, contact..."></textarea>
         </div>
 
+        <!-- Photos -->
         <div class="field">
           <label>Photos (1st photo is Cover)</label>
           <div class="upload-btn-row">
@@ -761,9 +764,15 @@
           <div class="photo-preview-list" id="photoPreviewList"></div>
         </div>
 
+        <!-- Videos -->
         <div class="field">
-          <label for="videoUploadInput">Upload Videos (.mp4, optional)</label>
-          <input type="file" id="videoUploadInput" accept="video/mp4,video/webm,video/*" multiple />
+          <label>Videos (optional, max 50 MB each)</label>
+          <div class="upload-btn-row">
+            <button type="button" class="btn btn-light btn-sm" id="videoPickerBtn">📁 Choose Video from Gallery / PC</button>
+            <button type="button" class="btn btn-light btn-sm" id="videoCameraBtn">🎥 Record Video (Camera)</button>
+          </div>
+          <input type="file" id="videoUploadInput" accept="video/mp4,video/webm,video/*" multiple style="display:none;" />
+          <input type="file" id="mobileVideoCameraInput" accept="video/*" capture="environment" style="display:none;" />
           <div class="photo-preview-list" id="videoPreviewList"></div>
         </div>
 
@@ -773,15 +782,19 @@
     </div>
   </div>
 
-  <!-- Live Webcam Capture Modal (PC / Laptop) -->
+  <!-- Live Camera Modal (PC / Laptop Photo & Video Recording) -->
   <div class="modal-backdrop" id="cameraModal">
     <div class="modal-box">
       <button type="button" class="modal-close" id="cameraCloseBtn">&times;</button>
-      <h2 class="form-title">Take Photo with Camera</h2>
-      <video id="cameraStreamVideo" class="camera-video" autoplay playsinline></video>
+      <h2 class="form-title" id="cameraModalTitle">Take Photo with Camera</h2>
+      <video id="cameraStreamVideo" class="camera-video" autoplay muted playsinline></video>
       <div class="camera-actions">
-        <button type="button" class="btn btn-light" id="cameraCancelBtn">Cancel</button>
-        <button type="button" class="btn btn-primary" id="cameraSnapBtn">📸 Snap Photo</button>
+        <span class="rec-timer" id="recTimerLabel"></span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-light" id="cameraCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-primary" id="cameraSnapBtn">📸 Snap Photo</button>
+          <button type="button" class="btn btn-danger" id="videoRecToggleBtn" style="display:none;">🔴 Start Recording</button>
+        </div>
       </div>
     </div>
   </div>
@@ -805,7 +818,7 @@
           </svg>`
         );
 
-      // Load leo.jpeg ONCE as a local blob URL so header, favicon, AND cover canvas reuse it with zero re-downloads
+      // Load leo.jpeg ONCE as a local blob URL so header, favicon, AND cover canvas reuse it
       const brandLogoImg = document.getElementById("brandLogoImg");
       const faviconLink = document.getElementById("faviconLink");
       const logoReadyPromise = (async function loadBrandLogoOnce() {
@@ -822,9 +835,7 @@
             });
             faviconLink.href = localUrl;
             return;
-          } catch {
-            // Try fallback path
-          }
+          } catch {}
         }
         brandLogoImg.src = FALLBACK_LION_SVG;
         faviconLink.href = FALLBACK_LION_SVG;
@@ -839,7 +850,12 @@
       let editorPendingImages = [];
       let editorExistingVideos = [];
       let editorPendingVideos = [];
+
       let cameraStream = null;
+      let mediaRecorder = null;
+      let recordedChunks = [];
+      let recTimerInterval = null;
+      let recSeconds = 0;
 
       const state = { category: "All", location: "All", status: "All", maxPrice: "", sort: "newest", search: "", view: "grid" };
       let activeItem = null;
@@ -900,9 +916,12 @@
       const lightboxImg = document.getElementById("lightboxImg");
       const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
       const cameraModal = document.getElementById("cameraModal");
+      const cameraModalTitle = document.getElementById("cameraModalTitle");
       const cameraCloseBtn = document.getElementById("cameraCloseBtn");
       const cameraCancelBtn = document.getElementById("cameraCancelBtn");
       const cameraSnapBtn = document.getElementById("cameraSnapBtn");
+      const videoRecToggleBtn = document.getElementById("videoRecToggleBtn");
+      const recTimerLabel = document.getElementById("recTimerLabel");
       const cameraStreamVideo = document.getElementById("cameraStreamVideo");
 
       // Login & Editor
@@ -932,10 +951,13 @@
       const cameraCaptureBtn = document.getElementById("cameraCaptureBtn");
       const photoUploadInput = document.getElementById("photoUploadInput");
       const mobileCameraInput = document.getElementById("mobileCameraInput");
+      const videoPickerBtn = document.getElementById("videoPickerBtn");
+      const videoCameraBtn = document.getElementById("videoCameraBtn");
+      const videoUploadInput = document.getElementById("videoUploadInput");
+      const mobileVideoCameraInput = document.getElementById("mobileVideoCameraInput");
       const generateCoverBtn = document.getElementById("generateCoverBtn");
       const keepPlainFirstChk = document.getElementById("keepPlainFirstChk");
       const photoPreviewList = document.getElementById("photoPreviewList");
-      const videoUploadInput = document.getElementById("videoUploadInput");
       const videoPreviewList = document.getElementById("videoPreviewList");
       const editorError = document.getElementById("editorError");
       const editorSubmitBtn = document.getElementById("editorSubmitBtn");
@@ -1243,6 +1265,14 @@
       }
 
       function stopWebcam() {
+        clearInterval(recTimerInterval);
+        recTimerInterval = null;
+        recTimerLabel.textContent = "";
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          try { mediaRecorder.onstop = null; mediaRecorder.stop(); } catch {}
+        }
+        mediaRecorder = null;
+        recordedChunks = [];
         if (cameraStream) {
           cameraStream.getTracks().forEach((t) => t.stop());
           cameraStream = null;
@@ -1287,6 +1317,10 @@
         sb.auth.onAuthStateChange((_e, session) => updateAdminUI(session?.user || null));
       }
 
+      function formatSizeMB(bytes) {
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
       function renderEditorMedia() {
         let coverMarked = false;
         const allImgTags = [];
@@ -1318,14 +1352,14 @@
         const vidExisting = editorExistingVideos.map(
           (_url, idx) => `
             <div class="photo-preview-item">
-              <span>▶ MP4</span>
+              <span>▶ Video</span>
               <button type="button" class="photo-remove-btn" data-media="vid" data-type="existing" data-idx="${idx}">&times;</button>
             </div>`
         );
         const vidPending = editorPendingVideos.map(
-          (_obj, idx) => `
+          (obj, idx) => `
             <div class="photo-preview-item">
-              <span>▶ New</span>
+              <span>▶ New<br/>${formatSizeMB(obj.file.size)}</span>
               <button type="button" class="photo-remove-btn" data-media="vid" data-type="pending" data-idx="${idx}">&times;</button>
             </div>`
         );
@@ -1337,6 +1371,7 @@
         photoUploadInput.value = "";
         mobileCameraInput.value = "";
         videoUploadInput.value = "";
+        mobileVideoCameraInput.value = "";
         keepPlainFirstChk.checked = false;
         editorPendingImages.forEach((p) => URL.revokeObjectURL(p.previewUrl));
         editorPendingImages = [];
@@ -1378,7 +1413,6 @@
         document.body.style.overflow = "hidden";
       }
 
-      // Fetch remote photos as safe local blob URLs so canvas never gets tainted
       async function loadImageForCanvas(src, isRemote) {
         let loadUrl = src;
         let tempBlobUrl = null;
@@ -1474,17 +1508,14 @@
           canvas.height = H;
           const ctx = canvas.getContext("2d");
 
-          // Dark luxury poster frame
           ctx.fillStyle = "#0f172a";
           ctx.fillRect(0, 0, W, H);
 
-          // Top Brand Bar
           ctx.fillStyle = "#111827";
           ctx.fillRect(0, 0, W, 92);
           ctx.fillStyle = "#f59e0b";
           ctx.fillRect(0, 90, W, 4);
 
-          // Draw already-loaded website header logo (zero re-download!)
           if (brandLogoImg.complete && brandLogoImg.naturalWidth > 0) {
             ctx.fillStyle = "#ffffff";
             drawRoundedRect(ctx, 26, 15, 62, 62, 12);
@@ -1503,7 +1534,6 @@
           ctx.font = "700 16px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
           ctx.fillText("PROPERTIES & MARKETPLACE", 105, 74);
 
-          // Category & ID pill top-right
           const catBadge = `${fieldCategory.value.toUpperCase()}${fieldId.value.trim() ? "  •  " + fieldId.value.trim() : ""}`;
           ctx.font = "bold 20px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
           const catW = ctx.measureText(catBadge).width + 38;
@@ -1513,7 +1543,6 @@
           ctx.fillStyle = "#111827";
           ctx.fillText(catBadge, W - 28 - catW + 19, 53);
 
-          // Photo Area
           const px = 26, py = 108, pw = W - 52, ph = 482;
           if (loadedPhotos.length >= 3) {
             const leftW = Math.round(pw * 0.65);
@@ -1535,7 +1564,6 @@
           ctx.lineWidth = 3;
           ctx.strokeRect(px, py, pw, ph);
 
-          // Bottom Info Panel
           const priceStr = fieldPriceText.value.trim() || "Contact for Price";
           const titleStr = fieldTitle.value.trim() || "Property Listing";
           const locStr = fieldLocation.value.trim() || "Sri Lanka";
@@ -1565,7 +1593,6 @@
             });
           }
 
-          // Bottom Contact Bar
           ctx.fillStyle = "#1e293b";
           ctx.fillRect(0, H - 62, W, 62);
           ctx.fillStyle = "#e2e8f0";
@@ -1764,6 +1791,7 @@
         );
       });
 
+      // Photo Gallery & Camera
       galleryPickerBtn.addEventListener("click", () => photoUploadInput.click());
 
       cameraCaptureBtn.addEventListener("click", async () => {
@@ -1776,10 +1804,93 @@
             video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 960 } },
             audio: false
           });
+          cameraModalTitle.textContent = "Take Photo with Camera";
+          cameraSnapBtn.style.display = "inline-flex";
+          videoRecToggleBtn.style.display = "none";
+          recTimerLabel.textContent = "";
           cameraStreamVideo.srcObject = cameraStream;
           cameraModal.classList.add("open");
         } catch {
           mobileCameraInput.click();
+        }
+      });
+
+      // Video Gallery & Video Camera
+      videoPickerBtn.addEventListener("click", () => videoUploadInput.click());
+
+      videoCameraBtn.addEventListener("click", async () => {
+        if (!isFinePointer || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+          mobileVideoCameraInput.click();
+          return;
+        }
+        try {
+          try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
+              audio: true
+            });
+          } catch {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
+              audio: false
+            });
+          }
+          cameraModalTitle.textContent = "Record Video with Camera";
+          cameraSnapBtn.style.display = "none";
+          videoRecToggleBtn.style.display = "inline-flex";
+          videoRecToggleBtn.textContent = "🔴 Start Recording";
+          videoRecToggleBtn.className = "btn btn-danger";
+          recTimerLabel.textContent = "Ready";
+          cameraStreamVideo.srcObject = cameraStream;
+          cameraModal.classList.add("open");
+        } catch {
+          mobileVideoCameraInput.click();
+        }
+      });
+
+      videoRecToggleBtn.addEventListener("click", () => {
+        if (!cameraStream) return;
+
+        if (!mediaRecorder || mediaRecorder.state === "inactive") {
+          recordedChunks = [];
+          const mimeTypes = [
+            "video/mp4;codecs=avc1,mp4a",
+            "video/mp4",
+            "video/webm;codecs=vp9,opus",
+            "video/webm;codecs=vp8,opus",
+            "video/webm"
+          ];
+          const chosenMime = mimeTypes.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+          mediaRecorder = chosenMime ? new MediaRecorder(cameraStream, { mimeType: chosenMime }) : new MediaRecorder(cameraStream);
+
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            const finalMime = mediaRecorder?.mimeType || chosenMime || "video/webm";
+            const ext = finalMime.includes("mp4") ? "mp4" : "webm";
+            const blob = new Blob(recordedChunks, { type: finalMime });
+            const file = new File([blob], `video-${Date.now()}.${ext}`, { type: finalMime });
+            editorPendingVideos.push({ file });
+            renderEditorMedia();
+            stopWebcam();
+          };
+
+          mediaRecorder.start(500);
+          recSeconds = 0;
+          recTimerLabel.textContent = "REC 00:00";
+          recTimerInterval = setInterval(() => {
+            recSeconds++;
+            const mins = String(Math.floor(recSeconds / 60)).padStart(2, "0");
+            const secs = String(recSeconds % 60).padStart(2, "0");
+            recTimerLabel.textContent = `REC ${mins}:${secs}`;
+          }, 1000);
+          videoRecToggleBtn.textContent = "⏹ Stop & Save";
+          videoRecToggleBtn.className = "btn btn-success";
+        } else {
+          clearInterval(recTimerInterval);
+          mediaRecorder.stop();
         }
       });
 
@@ -1807,6 +1918,13 @@
         renderEditorMedia();
       }
 
+      function addSelectedVideos(fileList) {
+        Array.from(fileList).forEach((file) => {
+          editorPendingVideos.push({ file });
+        });
+        renderEditorMedia();
+      }
+
       photoUploadInput.addEventListener("change", () => {
         addSelectedPhotos(photoUploadInput.files);
         photoUploadInput.value = "";
@@ -1818,11 +1936,13 @@
       });
 
       videoUploadInput.addEventListener("change", () => {
-        Array.from(videoUploadInput.files).forEach((file) => {
-          editorPendingVideos.push({ file });
-        });
+        addSelectedVideos(videoUploadInput.files);
         videoUploadInput.value = "";
-        renderEditorMedia();
+      });
+
+      mobileVideoCameraInput.addEventListener("change", () => {
+        addSelectedVideos(mobileVideoCameraInput.files);
+        mobileVideoCameraInput.value = "";
       });
 
       openLoginBtn.addEventListener("click", () => { loginError.textContent = ""; loginModal.classList.add("open"); });
